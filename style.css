@@ -1,0 +1,57 @@
+/* Pure black and white, no animation: made for e-ink. Avoids newer CSS (flex gap, inset, dvh). */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;transition:none!important;animation:none!important}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#fff;color:#000;overflow:hidden;font-family:sans-serif;font-size:18px}
+body>section{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;background:#fff}
+button,#kindle{font:inherit;color:#000;background:#fff;border:2px solid #000;border-radius:4px;min-height:48px;padding:6px 14px}
+button:active,button.on{background:#000;color:#fff}
+button:disabled{border-style:dashed}
+button:focus-visible,a:focus-visible{outline:3px solid #000;outline-offset:2px}
+h1,h2{font-size:22px;margin:0}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:2px solid #000;flex:none}
+.bar.foot{border-bottom:0;border-top:2px solid #000}
+#status{margin:0;padding:12px 14px;border-bottom:2px solid #000}
+#books{flex:1;min-height:0;overflow:hidden}
+.empty{padding:24px 18px;line-height:1.5}
+.book{display:flex;align-items:center;height:112px;border-bottom:1px solid #000;padding:8px 6px 8px 14px}
+.book .open{flex:1;min-width:0;display:flex;align-items:center;border:0;padding:0;text-align:left;height:96px}
+.book img,.book .nocover{width:62px;height:92px;flex:none;border:1px solid #000;object-fit:cover;filter:grayscale(1)}
+.book .txt{padding:0 10px;min-width:0;flex:1}
+.book .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:bold;line-height:1.25}
+.book .a{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+.book .more{border:0;font-size:24px;min-width:48px;padding:0}
+#kindle{display:flex;align-items:center;justify-content:center;margin:0 14px 12px;text-decoration:none;flex:none}
+
+#page{position:absolute;top:0;left:0;right:0;bottom:30px;overflow:hidden;touch-action:none}
+#footer{position:absolute;left:0;right:0;bottom:0;height:30px;padding:0 18px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+#where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:12px}
+#menu{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+#menu .bar{background:#fff}
+#mTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:14px;flex:1}
+#shade{flex:1;border:0;background:transparent;border-radius:0}
+.panel{background:#fff;border-top:2px solid #000;padding:12px 14px 0;flex:none}
+.row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.row>*{flex:1;margin-right:10px;text-align:center}
+.row>*:last-child{margin-right:0}
+#linkBack{width:100%;margin-bottom:12px}
+#sheetBody{flex:1;overflow-y:auto;padding:14px}
+#sheetBody .toc{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #000;border-radius:0;min-height:52px}
+.lbl{margin:4px 0 8px}
+
+/* Book text */
+#content{position:absolute;top:0;left:0;text-align:left;overflow-wrap:break-word;word-wrap:break-word;column-fill:auto;font-weight:normal}
+#content *{max-width:100%;color:#000!important;background:transparent!important}
+#content p{margin:0;text-indent:1.3em;orphans:2;widows:2}
+#content h1+p,#content h2+p,#content h3+p,#content hr+p,#content p:first-child{text-indent:0}
+#content h1,#content h2,#content h3,#content h4{line-height:1.25;margin:1em 0 .8em;text-align:center;font-size:1.25em;break-after:avoid;break-inside:avoid;hyphens:none}
+#content h1{font-size:1.45em}
+#content img,#content svg{max-width:100%;max-height:var(--ph);height:auto;width:auto;object-fit:contain;filter:grayscale(1);break-inside:avoid}
+#content svg.full{display:block;width:100%;height:calc(var(--ph) - 4px)}
+#content a{text-decoration:underline}
+#content blockquote{margin:1em 1.2em}
+#content figure{margin:1em 0;text-align:center;break-inside:avoid}
+#content pre{white-space:pre-wrap;font-size:.85em}
+#content table{border-collapse:collapse;font-size:.85em}
+#content td,#content th{border:1px solid #000;padding:3px}
+#content hr{border:0;border-top:1px solid #000;width:30%;margin:1.2em auto}
+#content.just p{text-align:justify;-webkit-hyphens:auto;hyphens:auto}

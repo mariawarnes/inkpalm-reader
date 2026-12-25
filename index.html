@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#ffffff">
+<title>InkPalm Reader</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="library">
+  <header class="bar"><h1>Library</h1><button id="add" type="button">Add books</button></header>
+  <input id="file" type="file" multiple hidden>
+  <p id="status" role="status" hidden></p>
+  <div id="books"></div>
+  <nav class="bar foot"><button id="libPrev" type="button">Previous</button><span id="libPage"></span><button id="libNext" type="button">Next</button></nav>
+  <a id="kindle" href="https://read.amazon.co.uk/" target="_blank" rel="noopener">Open Kindle website</a>
+</section>
+
+<section id="reader" hidden>
+  <div id="page"><div id="content"></div></div>
+  <div id="footer"><span id="where"></span><span id="pct"></span></div>
+  <div id="menu" hidden>
+    <div class="bar"><button id="toLib" type="button">Library</button><strong id="mTitle"></strong></div>
+    <button id="shade" type="button" aria-label="Close menu"></button>
+    <div class="panel">
+      <button id="linkBack" type="button" hidden>Back to where I was</button>
+      <div class="row"><button id="pctDown" type="button">&minus;5%</button><span id="mPct"></span><button id="pctUp" type="button">+5%</button></div>
+      <div class="row"><button id="openToc" type="button">Contents</button><button id="openSet" type="button">Text settings</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="sheet" class="sheet" hidden>
+  <div class="bar"><h2 id="sheetTitle"></h2><button id="sheetClose" type="button">Close</button></div>
+  <div id="sheetBody"></div>
+</section>
+<script src="vendor/fflate.js"></script>
+<script src="epub.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
