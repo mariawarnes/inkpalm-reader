@@ -1,6 +1,6 @@
 /* Keeps the app itself available offline. Books live separately in the browser's database.
    Change VERSION whenever any app file changes, so the device picks up the update. */
-var VERSION = 'reader-v1';
+var VERSION = 'reader-v2';
 var FILES = ['./', 'index.html', 'style.css', 'epub.js', 'app.js', 'vendor/fflate.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {

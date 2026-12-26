@@ -21,9 +21,25 @@
   }
   function putBook(b) { return tx(['books'], 'readwrite', function (t) { return t.objectStore('books').put(b); }); }
 
-  var settings = { size: 20, line: 1.45, margin: 22, font: 'serif', just: false };
+  var settings = { size: 20, line: 1.45, margin: 22, font: 'serif', just: false, full: true };
   try { Object.assign(settings, JSON.parse(localStorage.getItem('settings') || '{}')); } catch (e) { /* defaults */ }
   function saveSettings() { try { localStorage.setItem('settings', JSON.stringify(settings)); } catch (e) { /* not saved */ } }
+
+  /* ---------- full screen (hides the browser's address bar) ---------- */
+  var root = document.documentElement;
+  var canFull = !!(document.fullscreenEnabled && root.requestFullscreen) && !window.matchMedia('(display-mode: standalone)').matches;
+  function setFull(on) {
+    var p = on ? root.requestFullscreen({ navigationUI: 'hide' }) : document.exitFullscreen();
+    if (p && p.catch) p.catch(function () { /* refused: carry on in the normal window */ });
+  }
+  function drawFull() {
+    ['full', 'fullMenu'].forEach(function (i) { show($(i), canFull); $(i).textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
+  }
+  ['full', 'fullMenu'].forEach(function (i) {
+    $(i).onclick = function () { settings.full = !document.fullscreenElement; saveSettings(); setFull(settings.full); };
+  });
+  document.addEventListener('fullscreenchange', drawFull);
+  drawFull();
 
   /* ---------- library ---------- */
   var books = [], libPage = 0, coverUrls = [];
@@ -109,6 +125,7 @@
 
   function openBook(b) {
     if (busy) return;
+    if (canFull && settings.full && !document.fullscreenElement) setFull(true);
     busy = true; status('Opening…');
     tx(['files'], 'readonly', function (t) { return t.objectStore('files').get(b.id); }).then(function (buf) {
       if (!buf) throw new Error('The book file is missing. Remove it and add it again.');
